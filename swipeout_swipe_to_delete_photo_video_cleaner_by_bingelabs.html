@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwipeOut — Swipe-to-Delete Photo &amp; Video Cleaner by BingeLabs</title>
+  <meta name="description" content="SwipeOut is a fast, login-free, 100% on-device photo and video cleaner for Android by BingeLabs." />
+  <style>
+    :root {
+      --bg: #F3EFE6;
+      --surface: #FAF8F3;
+      --primary: #12392C;
+      --primary-deep: #0B251C;
+      --accent: #B6F23A;
+      --text: #12211B;
+      --muted: #4A5D55;
+      --border: #DDD6C7;
+      --radius: 16px;
+      --max-w: 880px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--primary-deep);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      margin-bottom: 18px;
+      max-width: 680px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 12px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-deep);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 12px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 20px 0 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .support-box {
+      background: var(--primary);
+      color: #F3EFE6;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      margin-bottom: 56px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .support-box h2 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+
+    .support-box p {
+      color: #D2DFD9;
+      font-size: 0.98rem;
+      max-width: 500px;
+    }
+
+    .support-email {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary-deep);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .support-email:hover {
+      background: #C7F85F;
+      color: var(--primary-deep);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">S</span>
+        <span>SwipeOut</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:support@bingelabs.online">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Android Photo &amp; Video Cleaner</span>
+      <h1>Clean your camera roll with a simple swipe.</h1>
+      <p>
+        SwipeOut helps you declutter photos and videos month by month—fast, login-free, and 100% on your device. Try it with 50 free swipes, then unlock unlimited cleaning with a Weekly or Yearly plan on Google Play.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="mailto:support@bingelabs.online?subject=SwipeOut%20Support">Contact Support</a>
+        <a class="btn-secondary" href="privacy.html">Read Privacy Policy</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Highlights">
+      <article class="card">
+        <h2>100% On-Device Privacy</h2>
+        <p>No account required and no cloud uploads. Your photos and videos stay strictly on your Android device at all times.</p>
+      </article>
+      <article class="card">
+        <h2>Swipe to Keep or Trash</h2>
+        <p>Review memories month by month, clear out large videos and old screenshots, and undo mistakes before anything is deleted.</p>
+      </article>
+      <article class="card">
+        <h2>Safe Staging Bin</h2>
+        <p>Items you swipe to trash wait in a staging bin so you can double-check everything before confirming deletion.</p>
+      </article>
+    </section>
+
+    <section class="support-box" aria-label="Support">
+      <div>
+        <h2>Need help with SwipeOut?</h2>
+        <p>Questions about your subscription, restoring a purchase, or feedback for BingeLabs? Send us an email and we’ll be glad to help.</p>
+      </div>
+      <a class="support-email" href="mailto:support@bingelabs.online">support@bingelabs.online</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 BingeLabs. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:support@bingelabs.online">support@bingelabs.online</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
